@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("Vehicle Deployed Locks", "WhiteThunder", "1.14.2")]
+    [Info("Vehicle Deployed Locks", "WhiteThunder", "1.14.3")]
     [Description("Allows players to deploy code locks and key locks to vehicles.")]
     internal class VehicleDeployedLocks : CovalencePlugin
     {
@@ -862,7 +862,8 @@ namespace Oxide.Plugins
             // Auto lock key locks to be consistent with vanilla.
             if (ownerId != 0 && keyLock != null)
             {
-                keyLock.SetFlag(BaseEntity.Flags.Locked, true);
+                using var flagsScope = keyLock.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate_Flags);
+                flagsScope.Set(BaseEntity.Flags.Locked, true);
             }
 
             Effect.server.Run(Prefab_CodeLock_DeployedEffect, baseLock.transform.position);
@@ -1674,7 +1675,8 @@ namespace Oxide.Plugins
 
             private void Unlock(BaseLock baseLock)
             {
-                baseLock.SetFlag(BaseEntity.Flags.Locked, false);
+                using var flagsScope = baseLock.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate_Flags);
+                flagsScope.Set(BaseEntity.Flags.Locked, false);
                 Effect.server.Run(Prefab_CodeLock_UnlockEffect, baseLock, 0, Vector3.zero, Vector3.forward);
             }
         }
