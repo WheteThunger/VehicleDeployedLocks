@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("Vehicle Deployed Locks", "WhiteThunder", "1.14.3")]
+    [Info("Vehicle Deployed Locks", "WhiteThunder", "1.14.4")]
     [Description("Allows players to deploy code locks and key locks to vehicles.")]
     internal class VehicleDeployedLocks : CovalencePlugin
     {
@@ -281,6 +281,10 @@ namespace Oxide.Plugins
             else if (itemId == LockInfo.PilotCodeLock.ItemId)
             {
                 lockInfo = LockInfo.PilotCodeLock;
+            }
+            else if (itemId == LockInfo.CobaltCodeLock.ItemId)
+            {
+                lockInfo = LockInfo.CobaltCodeLock;
             }
             else if (itemId == LockInfo.KeyLock.ItemId)
             {
@@ -670,6 +674,13 @@ namespace Oxide.Plugins
             {
                 lockInfo = LockInfo.PilotCodeLock;
                 return pilotCodeLockItem;
+            }
+
+            var cobaltCodeLockItem = GetPlayerLockItem(player, LockInfo.CobaltCodeLock);
+            if (cobaltCodeLockItem != null)
+            {
+                lockInfo = LockInfo.CobaltCodeLock;
+                return cobaltCodeLockItem;
             }
 
             lockInfo = LockInfo.CodeLock;
@@ -1512,6 +1523,13 @@ namespace Oxide.Plugins
                 LockType = LockType.Code,
                 ItemId = 1586884551,
                 Prefab = "assets/prefabs/locks/keypad/skins/codelock_a_pilot/lock.code.a.pilot.prefab",
+            };
+
+            public static readonly LockInfo CobaltCodeLock = new()
+            {
+                LockType = LockType.Code,
+                ItemId = 890463581,
+                Prefab = "assets/prefabs/locks/keypad/skins/cobalt_codelock/lock.code.cobalt.prefab",
             };
 
             public static readonly LockInfo KeyLock = new()
